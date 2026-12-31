@@ -1,0 +1,8 @@
+#!/bin/bash
+# $2 is the folder that was installed. CUPS wants root to own what it runs, and runs a backend as root only with mode 0700
+set -e
+chown -R root:wheel "$2"
+chmod 755 "$2" "$2/rastertoimagewriter" "$2/uninstall.sh"
+install -o root -g wheel -m 0700 "$2/imagewriter" /usr/libexec/cups/backend/imagewriter
+mkdir -p /Library/Printers/PPDs/Contents/Resources
+install -o root -g wheel -m 0644 "$2/Apple ImageWriter II.ppd" "/Library/Printers/PPDs/Contents/Resources/Apple ImageWriter II.ppd"

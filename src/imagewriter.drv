@@ -1,0 +1,53 @@
+// Apple ImageWriter II, for CUPS. "make" turns this into the PPD.
+#include <font.defs>
+#include <media.defs>
+
+Copyright "Copyright (c) 2026 codepoet80. GPL, version 2 or later."
+Manufacturer "Apple"
+ModelName "ImageWriter II"
+ModelNumber 0
+Version 1.0
+DriverType custom
+PCFileName "IMAGEWR2.PPD"
+Attribute "1284DeviceID" "" "MFG:Apple;MDL:ImageWriter II;CMD:IW2;CLS:PRINTER;"
+Attribute "Product" "" "(ImageWriter II)"
+Throughput 1
+ColorDevice Yes
+ManualCopies Yes
+Font *
+Filter application/vnd.cups-raster 100 /Library/Printers/ImageWriter/rastertoimagewriter
+
+// The print head covers 8 inches, a quarter inch in from the left of letter paper
+HWMargins 18 18 18 18
+*MediaSize Letter
+MediaSize Legal
+MediaSize A4
+#media "FanFoldGerman/12 inch fanfold" 612 864
+MediaSize FanFoldGerman
+
+// The filter finds its own settings in fields of the raster page header: cupsInteger0 and up
+Option "ColorModel/Ribbon" PickOne AnySetup 10
+  *Choice "Gray/Black" "<</cupsColorOrder 0/cupsColorSpace 18/cupsBitsPerColor 8>>setpagedevice"
+  Choice "RGB/Four colors" "<</cupsColorOrder 0/cupsColorSpace 19/cupsBitsPerColor 8>>setpagedevice"
+
+Option "Resolution/Quality" PickOne AnySetup 10
+  Choice "80x72dpi/Draft" "<</HWResolution[80 72]>>setpagedevice"
+  Choice "160x72dpi/Faster" "<</HWResolution[160 72]>>setpagedevice"
+  *Choice "160x144dpi/Best" "<</HWResolution[160 144]>>setpagedevice"
+
+Option "IWShading/Shading" PickOne AnySetup 20
+  *Choice "Auto/Automatic" "<</cupsInteger0 0>>setpagedevice"
+  Choice "Text/Text and drawings (no grays)" "<</cupsInteger0 1>>setpagedevice"
+  Choice "Photo/Photos" "<</cupsInteger0 2>>setpagedevice"
+
+Option "IWDirection/Print Head" PickOne AnySetup 20
+  *Choice "Auto/Automatic" "<</cupsInteger1 0>>setpagedevice"
+  Choice "Both/Prints in both directions (faster)" "<</cupsInteger1 1>>setpagedevice"
+  Choice "One/Prints in one direction (straighter lines)" "<</cupsInteger1 2>>setpagedevice"
+
+// In 1/144 inch: how far below the top edge of the sheet the print head is when a page starts
+// An inch is about where paper is when loaded as in the owner's manual. What the page has above that can't be printed
+Option "IWStart/Paper Starts At" PickOne AnySetup 20
+  Choice "Edge/Top edge of the page" "<</cupsInteger2 0>>setpagedevice"
+  Choice "Half/Half an inch down" "<</cupsInteger2 72>>setpagedevice"
+  *Choice "Inch/1 inch down (under the paper bail)" "<</cupsInteger2 144>>setpagedevice"
