@@ -24,11 +24,11 @@ ppd: src/imagewriter.drv
 # Everything goes into a folder of its own; packaging/postinstall puts the backend and the PPD where CUPS looks for them
 pkg: all
 	rm -rf $(ROOT); mkdir -p $(ROOT)
-	cp build/rastertoimagewriter build/imagewriter "$(PPD)" packaging/uninstall.sh LICENSE $(ROOT)/
+	cp build/rastertoimagewriter build/imagewriter "$(PPD)" src/ImageWriter.icns packaging/uninstall.sh LICENSE $(ROOT)/
 	strip -S $(ROOT)/rastertoimagewriter $(ROOT)/imagewriter
 	codesign --force $(SIGN) $(ROOT)/rastertoimagewriter $(ROOT)/imagewriter
 	chmod 755 $(ROOT) $(ROOT)/rastertoimagewriter $(ROOT)/imagewriter $(ROOT)/uninstall.sh
-	pkgbuild --root $(ROOT) --scripts packaging/scripts --identifier com.codepoet80.imagewriter --version 1.0.1 \
+	pkgbuild --root $(ROOT) --scripts packaging/scripts --identifier com.codepoet80.imagewriter --version 1.0.2 \
 		--install-location /Library/Printers/ImageWriter --ownership recommended $(PKGSIGN) build/ImageWriter.pkg
 signed:
 	"$(MAKE)" pkg SIGN='--options runtime --timestamp --sign "Developer ID Application"' PKGSIGN='--timestamp --sign "Developer ID Installer"'

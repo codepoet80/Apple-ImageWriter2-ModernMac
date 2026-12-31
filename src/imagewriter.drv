@@ -11,6 +11,7 @@ DriverType custom
 PCFileName "IMAGEWR2.PPD"
 Attribute "1284DeviceID" "" "MFG:Apple;MDL:ImageWriter II;CMD:IW2;CLS:PRINTER;"
 Attribute "Product" "" "(ImageWriter II)"
+Attribute "APPrinterIconPath" "" "/Library/Printers/ImageWriter/ImageWriter.icns"
 Throughput 1
 ColorDevice Yes
 ManualCopies Yes
