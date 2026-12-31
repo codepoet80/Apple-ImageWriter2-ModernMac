@@ -10,9 +10,9 @@ It is an ordinary CUPS driver: a filter that turns pages into ImageWriter graphi
 
 | | |
 |---|---|
-| Tried on a real ImageWriter II | text and shaded graphics at the best quality, page eject, printing from TextEdit. On an Intel Mac with macOS 26, a black ribbon and single sheets |
+| Tried on a real ImageWriter II | text and shaded graphics at the best quality, page eject, printing from TextEdit. On an Intel Mac with macOS 26 and an M4 Mac with macOS 27, with a black ribbon and single sheets |
 | Tried only on a simulated printer | the other qualities, color, canceling, several copies, A4 |
-| Not tried at all | Apple silicon (it is built for it), pin-feed paper, the SheetFeeder, the 15-inch ImageWriter and the ImageWriter LQ |
+| Not tried at all | pin-feed paper, the SheetFeeder, the 15-inch ImageWriter and the ImageWriter LQ |
 
 If you try one of these, please [tell us how it goes](https://github.com/codepoet80/Apple-ImageWriter2-ModernMac/issues).
 
@@ -58,6 +58,7 @@ Load paper and light the **Select** lamp. With single sheets, load the next one 
 ## If something goes wrong
 
 - **"No answer from an ImageWriter":** the Select lamp is off, the printer is out of paper, or it is on another port.
+- **The printer isn't in the list, with a Keyspan adapter:** an older Keyspan Serial may still be running, and a second copy quits without a word. Quit it, then open 0.1.2 or later.
 - **Prints start at the middle or the right, or pile up in one spot:** the carriage isn't moving as it should. Run the printer's own test, without the Mac: hold Form Feed while you switch it on. If that goes wrong too, unplug the printer and check that the head slides freely, that the rod is clean and that the paper thickness lever is right.
 - **Garbled after the first lines:** the handshake line is missing. See *What you need*.
 
