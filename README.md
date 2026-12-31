@@ -1,5 +1,7 @@
 # Apple ImageWriter II on a modern Mac
 
+<img src="docs/imagewriter.png" width="240" alt="An ImageWriter II with pin-feed paper">
+
 A printer driver for the Apple ImageWriter II (1985). With a USB serial adapter, the printer shows up in the Print dialog of current macOS and prints from any app, on Intel and Apple silicon.
 
 It is an ordinary CUPS driver: a filter that turns pages into ImageWriter graphics, a backend that talks to a serial port, and a printer description. There is no system extension.
@@ -20,13 +22,11 @@ If you try one of these, please [tell us how it goes](https://github.com/codepoe
 - **A cable** to the printer's round 8-pin socket (mini-DIN-8), wired for an ImageWriter.
 - The printer's factory settings: 9600 baud (SW2-1 and SW2-2 closed) and hardware handshake (SW2-3 open).
 
-Only a Keyspan USA-28X has been tried, with [Keyspan Serial](https://github.com/codepoet80/Keyspan-Serial), as macOS has no driver for it. That needs a version of Keyspan Serial **later than 0.1.1**: earlier ones don't show their ports to the print system. Other adapters need only their own driver, if any.
+Only a Keyspan USA-28X has been tried, with [Keyspan Serial](https://github.com/codepoet80/Keyspan-Serial), as macOS has no driver for it. That needs [Keyspan Serial **0.1.2**](https://github.com/codepoet80/Keyspan-Serial/releases) or later: earlier ones don't show their ports to the print system. Other adapters need only their own driver, if any.
 
 ## Install
 
-There is no release to download yet. Build it, then open `build/ImageWriter.pkg`:
-
-    make pkg
+Download the installer from [Releases](https://github.com/codepoet80/Apple-ImageWriter2-ModernMac/releases) and open it. It is signed and notarized, for macOS 11 or later.
 
 Then add the printer in System Settings > Printers & Scanners. Choose the entry for the port that the printer is plugged into: an adapter with two sockets is listed twice.
 
@@ -38,6 +38,8 @@ Options go at the end of the address, after a `?` and joined with `&`:
 
 - `baud=2400` (or 300, 1200), if the printer isn't set to 9600
 - `reply=no`, if the cable has no line back from the printer
+
+After installing a newer version, a printer that you added before keeps its old description, icon included. Delete the printer and add it again.
 
 To remove it: delete the printer in System Settings, then `sudo /Library/Printers/ImageWriter/uninstall.sh`
 
